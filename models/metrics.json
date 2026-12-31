@@ -1,0 +1,170 @@
+{
+  "trained_on": "2026-12-26",
+  "model": "Gradient boosting (Poisson)",
+  "rows": 213000,
+  "households": 200,
+  "data_range": [
+    "2024-01-01",
+    "2026-11-30"
+  ],
+  "validation_2025H2": {
+    "Baseline (month average)": {
+      "MAE (kWh/day)": 4.279,
+      "RMSE (kWh/day)": 6.031,
+      "R2": 0.138,
+      "WAPE %": 55.32,
+      "Monthly MAE (units)": 127.7,
+      "Monthly median error %": 53.3
+    },
+    "Ridge regression": {
+      "MAE (kWh/day)": 1.444,
+      "RMSE (kWh/day)": 2.273,
+      "R2": 0.878,
+      "WAPE %": 18.66,
+      "Monthly MAE (units)": 37.2,
+      "Monthly median error %": 13.3
+    },
+    "Random forest": {
+      "MAE (kWh/day)": 0.751,
+      "RMSE (kWh/day)": 1.273,
+      "R2": 0.962,
+      "WAPE %": 9.71,
+      "Monthly MAE (units)": 8.2,
+      "Monthly median error %": 2.2
+    },
+    "Gradient boosting (squared error)": {
+      "MAE (kWh/day)": 0.77,
+      "RMSE (kWh/day)": 1.288,
+      "R2": 0.961,
+      "WAPE %": 9.95,
+      "Monthly MAE (units)": 10.0,
+      "Monthly median error %": 3.1
+    },
+    "Gradient boosting (Poisson)": {
+      "MAE (kWh/day)": 0.747,
+      "RMSE (kWh/day)": 1.274,
+      "R2": 0.962,
+      "WAPE %": 9.66,
+      "Monthly MAE (units)": 9.2,
+      "Monthly median error %": 2.8
+    }
+  },
+  "test_2026": {
+    "Baseline (month average)": {
+      "MAE (kWh/day)": 4.472,
+      "RMSE (kWh/day)": 6.473,
+      "R2": 0.127,
+      "WAPE %": 54.24,
+      "Monthly MAE (units)": 131.5,
+      "Monthly median error %": 50.5
+    },
+    "Naive (same month last year)": {
+      "MAE (kWh/day)": 1.313,
+      "RMSE (kWh/day)": 2.486,
+      "R2": 0.871,
+      "WAPE %": 15.92,
+      "Monthly MAE (units)": 24.4,
+      "Monthly median error %": 5.5
+    },
+    "Ridge regression": {
+      "MAE (kWh/day)": 1.526,
+      "RMSE (kWh/day)": 2.446,
+      "R2": 0.875,
+      "WAPE %": 18.51,
+      "Monthly MAE (units)": 39.1,
+      "Monthly median error %": 13.3
+    },
+    "Random forest": {
+      "MAE (kWh/day)": 0.796,
+      "RMSE (kWh/day)": 1.428,
+      "R2": 0.958,
+      "WAPE %": 9.65,
+      "Monthly MAE (units)": 8.5,
+      "Monthly median error %": 2.0
+    },
+    "Gradient boosting (squared error)": {
+      "MAE (kWh/day)": 0.811,
+      "RMSE (kWh/day)": 1.43,
+      "R2": 0.957,
+      "WAPE %": 9.83,
+      "Monthly MAE (units)": 10.3,
+      "Monthly median error %": 3.0
+    },
+    "Gradient boosting (Poisson)": {
+      "MAE (kWh/day)": 0.79,
+      "RMSE (kWh/day)": 1.41,
+      "R2": 0.959,
+      "WAPE %": 9.58,
+      "Monthly MAE (units)": 9.5,
+      "Monthly median error %": 2.6
+    },
+    "Gradient boosting (Poisson) + household history": {
+      "MAE (kWh/day)": 0.778,
+      "RMSE (kWh/day)": 1.404,
+      "R2": 0.959,
+      "WAPE %": 9.44,
+      "Monthly MAE (units)": 8.5,
+      "Monthly median error %": 2.1
+    },
+    "Forecast: typical weather + history": {
+      "MAE (kWh/day)": 1.215,
+      "RMSE (kWh/day)": 2.232,
+      "R2": 0.896,
+      "WAPE %": 14.74,
+      "Monthly MAE (units)": 17.9,
+      "Monthly median error %": 5.0
+    }
+  },
+  "new_households_2026": {
+    "Profile only (never seen)": {
+      "MAE (kWh/day)": 1.3,
+      "RMSE (kWh/day)": 2.222,
+      "R2": 0.864,
+      "WAPE %": 17.15,
+      "Monthly MAE (units)": 33.6,
+      "Monthly median error %": 12.5
+    },
+    "Profile + 12 months of history": {
+      "MAE (kWh/day)": 0.852,
+      "RMSE (kWh/day)": 1.593,
+      "R2": 0.93,
+      "WAPE %": 11.24,
+      "Monthly MAE (units)": 13.9,
+      "Monthly median error %": 4.0
+    },
+    "Forecast: typical weather, profile only": {
+      "MAE (kWh/day)": 1.543,
+      "RMSE (kWh/day)": 2.606,
+      "R2": 0.813,
+      "WAPE %": 20.35,
+      "Monthly MAE (units)": 35.6,
+      "Monthly median error %": 12.5
+    }
+  },
+  "anomaly_2026": {
+    "precision": 0.884,
+    "recall": 0.856,
+    "f1": 0.87,
+    "episodes": 90,
+    "episodes_detected": 86,
+    "recall_by_type": {
+      "appliance_fault": 0.821,
+      "pump_left_running": 0.724,
+      "unusual_drop": 0.946
+    }
+  },
+  "anomaly_thresholds": {
+    "high": 2.5,
+    "low": 3.5
+  },
+  "monthly_range": {
+    "profile": [
+      0.819,
+      1.306
+    ],
+    "history": [
+      0.915,
+      1.123
+    ]
+  }
+}
